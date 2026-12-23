@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+.env*
+!apk/*.apk

@@ -1,0 +1,122 @@
+:root {
+  --ground: #e6eeec; --card: #fff; --ink: #12312c; --soft: #4d6660; --line: #c6d4d0;
+  --petrol: #0b6b5d; --marigold: #ffb21a; --red: #b3261e;
+  --top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); --bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  color-scheme: light; font-family: 'Readex Pro Variable', system-ui, sans-serif; line-height: 1.45; color: var(--ink); background: var(--ground);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+body { margin: 0 }
+h1, h2, h3, p, ul { margin: 0; padding: 0 }
+ul { list-style: none }
+h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em }
+b { font-weight: 500 }
+/* Arabic names keep their own reading order but stay lined up with the rest of the row. */
+[dir=auto]:not(input, textarea) { text-align: left }
+h2[tabindex] { outline: 0 }
+button, input, select, textarea { font: inherit; color: inherit }
+button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 10px; background: #d3e0dc; font-weight: 500; cursor: pointer }
+button:active { filter: brightness(.93) }
+:focus-visible { outline: 3px solid var(--petrol); outline-offset: 2px }
+.primary { background: var(--petrol); color: #fff }
+.marigold { background: var(--marigold) }
+.quiet { background: none; color: var(--petrol); padding: 0 8px }
+.danger { background: none; color: var(--red) }
+.dangerfill { background: var(--red); color: #fff }
+.wide { width: 100%; margin-top: 14px }
+.row { display: flex; gap: 10px; margin-top: 14px }
+.row > * { flex: 1; min-width: 0 }
+
+main { max-width: 640px; margin: auto; padding: calc(var(--top) + 18px) 16px calc(var(--bottom) + 180px) }
+header { display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin-bottom: 18px }
+.sub { font-size: 1.05rem; font-weight: 600; margin: 30px 0 10px }
+.sub.first { margin-top: 0 }
+.hint { color: var(--soft); font-size: .92rem }
+.empty { padding: 36px 0 }
+.empty h2 { font-size: 1.2rem; font-weight: 600 }
+.empty p { color: var(--soft); margin: 6px 0 18px; max-width: 34ch }
+
+.filters { display: flex; gap: 14px; align-items: center }
+.filters select { flex: 1; min-width: 0 }
+.check { display: flex; align-items: center; gap: 10px; min-height: 48px }
+.check input { width: 22px; height: 22px; accent-color: var(--petrol) }
+select, input:not([type=checkbox], [type=radio], [type=range]), textarea { width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid #8ba39c; border-radius: 8px; background: var(--card) }
+
+.group { font-size: 1rem; font-weight: 600; margin: 24px 0 8px; color: var(--c) }
+li:has(> .body) { background: var(--card); border-inline-start: 6px solid var(--c); margin-bottom: 3px; display: flex; align-items: center }
+li:has(> .body):first-child { border-start-end-radius: 12px }
+li:has(> .body):last-child { border-end-end-radius: 12px }
+.body { flex: 1; min-width: 0; min-height: 64px; background: none; border-radius: 0; text-align: start; padding: 11px 14px; font-weight: 400 }
+.body b { display: block; overflow-wrap: anywhere }
+.meta { display: flex; flex-wrap: wrap; column-gap: 14px; color: var(--soft); font-size: .86rem }
+.task { margin-inline-start: calc(var(--depth) * 18px) }
+.task.done .body b { text-decoration: line-through; color: var(--soft) }
+.bar { display: block; height: 4px; background: var(--line); margin-top: 8px }
+.bar i { display: block; height: 100%; background: var(--c) }
+.punch { display: flex; align-items: center; gap: 4px; margin-inline-end: 12px; padding: 0 14px 0 10px; background: #d9ebe7; color: #075044 }
+.punch svg { width: 20px; fill: currentColor }
+.punch.live { background: var(--marigold); color: var(--ink); padding: 0 20px }
+.split .primary { margin-inline-end: 12px; flex: none }
+
+.week { display: flex; margin: 0 -8px 22px }
+.week button { flex: 1; min-width: 0; padding: 6px 0; background: none; font-size: .8rem; color: var(--soft); font-weight: 400 }
+.week .nav { flex: .6; font-size: 1.6rem; color: var(--petrol) }
+.week i { display: flex; align-items: end; height: 48px; width: 14px; margin: 0 auto 6px; background: #d3e0dc }
+.week u { width: 100%; background: var(--petrol) }
+.week button b { display: grid; place-items: center; width: 30px; height: 30px; margin: 2px auto 0; border-radius: 50%; font-size: .95rem; color: var(--ink) }
+.week .today b { box-shadow: inset 0 0 0 2px var(--petrol) }
+.week .sel b { background: var(--petrol); color: #fff }
+.dayhead h2 { font-size: 1.05rem; font-weight: 500 }
+.dayhead .total { font-size: 2.6rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.15 }
+.ruler { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 16px 0 22px; font-size: .78rem; color: var(--soft) }
+.ruler div { position: relative; flex: 0 0 100%; height: 42px; margin-bottom: 4px; overflow: hidden; background: repeating-linear-gradient(90deg, #a9bdb7 0 1px, transparent 1px calc(100% / 24)) bottom / 100% 9px no-repeat, var(--card) }
+.ruler i { position: absolute; top: 0; height: 33px; min-width: 3px; background: var(--c) }
+.ruler i.live { background: var(--marigold) }
+.entries .body { display: flex; gap: 12px; align-items: flex-start }
+.when, .dur { flex: none; font-size: .86rem; color: var(--soft) }
+.when { width: 66px }
+.dur { font-weight: 600; color: var(--ink) }
+.what { flex: 1; min-width: 0 }
+.note { display: block; font-size: .92rem; margin-top: 4px; overflow-wrap: anywhere }
+.sums li { display: flex; padding: 8px 0; border-bottom: 1px solid var(--line) }
+.sums b { margin-inline-start: auto }
+.sums li::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-inline-end: 10px; background: var(--c) }
+
+#dock { position: fixed; inset: auto 0 0; background: var(--card) }
+nav { display: flex; max-width: 640px; margin: auto; padding: 0 6px var(--bottom); border-top: 1px solid var(--line) }
+nav button { flex: 1; min-height: 58px; padding: 0; background: none; border-radius: 0; font-size: .92rem; font-weight: 400; color: var(--soft) }
+nav [aria-current] { color: var(--petrol); font-weight: 600; box-shadow: inset 0 3px var(--petrol) }
+.running { display: flex; align-items: center; gap: 12px; background: var(--marigold); padding: 12px 16px }
+.running div { flex: 1; min-width: 0 }
+.running b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.running span { font-size: .84rem }
+.running strong { font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 5.1em; text-align: end }
+.endbtn { background: var(--ink); color: #fff }
+
+dialog { width: 100%; max-width: 640px; max-height: calc(100dvh - var(--top) - 24px); margin: auto auto 0; padding: 14px 18px calc(var(--bottom) + 20px); border: 0; border-radius: 18px 18px 0 0; background: var(--ground); color: inherit; overflow: auto }
+dialog[open] { animation: up .2s ease-out }
+@keyframes up { from { transform: translateY(40px) } }
+dialog::backdrop { background: #12312c99 }
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px }
+.head h2 { font-size: 1.3rem; font-weight: 600; overflow-wrap: anywhere }
+dialog h3 { font-size: 1rem; font-weight: 600; margin-top: 16px }
+.field { display: block; margin-top: 14px }
+.field > span { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: .92rem }
+.row .field { margin-top: 0 }
+input[type=range] { width: 100%; height: 40px; margin: 0; accent-color: var(--petrol) }
+output { font-weight: 600 }
+.worked { font-size: 2.6rem; font-weight: 600; letter-spacing: -.02em }
+.error { color: var(--red); margin-top: 10px }
+.error:empty { display: none }
+fieldset { border: 0; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px }
+legend { font-size: .92rem; margin-bottom: 5px }
+fieldset input { appearance: none; width: 36px; height: 36px; margin: 0; border-radius: 50%; background: var(--c); border: 4px solid var(--ground) }
+fieldset input:checked { box-shadow: 0 0 0 3px var(--ink) }
+.history button { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; padding: 0; border-radius: 0; border-bottom: 1px solid var(--line); font-weight: 400 }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .92rem }
+td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere }
+td + td { text-align: end; white-space: nowrap; padding-inline-start: 12px }
+.sum td { font-weight: 600; border: 0 }
+#toast { position: fixed; inset: auto 16px calc(var(--bottom) + 160px); margin: auto; width: fit-content; max-width: 90%; padding: 12px 18px; border-radius: 10px; background: var(--ink); color: #fff; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 5 }
+dialog #toast { inset: calc(var(--top) + 16px) 16px auto }
+#toast.on { opacity: 1 }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }

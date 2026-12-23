@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Freelance Log</string>
+    <string name="title_activity_main">Freelance Log</string>
+    <string name="package_name">com.hazemsharaf.freelancelog</string>
+    <string name="custom_url_scheme">com.hazemsharaf.freelancelog</string>
+</resources>
