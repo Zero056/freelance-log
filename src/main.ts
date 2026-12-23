@@ -1,3 +1,4 @@
+import logo from './zerozoom.png'
 import '@fontsource-variable/readex-pro'
 import './style.css'
 import { App } from '@capacitor/app'
@@ -118,7 +119,7 @@ function billsView() {
 
 const VIEWS: Record<Tab, () => string> = { tasks: tasksView, sheet: timesheetView, projects: projectsView, bills: billsView }
 function render() {
-  view.innerHTML = VIEWS[tab]()
+  view.innerHTML = VIEWS[tab]() + `<div class="zz"><img src="${logo}" alt="ZeroZoom" width="400" height="88"></div>`
   const e = c.running(state)
   dock.innerHTML = `${e ? `<div class="running"><div><b dir="auto">${esc(c.getTask(state, e.taskId).subject)}</b><span>Started ${time(e.start)}</span></div><strong data-clock="${e.start}">${c.fmtClock(Date.now() - e.start)}</strong>${btn('end', 'End', 'endbtn')}</div>` : ''}
     <nav>${Object.entries(TABS).map(([k, l]) => `<button type="button" data-act="tab" data-id="${k}"${k === tab ? ' aria-current="page"' : ''}>${l}</button>`).join('')}</nav>`
